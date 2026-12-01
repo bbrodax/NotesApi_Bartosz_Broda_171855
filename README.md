@@ -1,11 +1,37 @@
+
+
 # NotesApi
-ASP.NET Core 8 REST API for authenticated, user-owned notes. Register POST /register, login POST /login (returns JWT JSON string), CRUD /notes. SQLite + EF Core migrations.
 
-## Run
-Visual Studio: open NotesApi.csproj, restore packages, run.
+To proste API do tworzenia i zarządzania własnymi notatkami. Zostało zrobione w ASP.NET Core 8 i pozwala użytkownikom rejestrować się, logować oraz dodawać, wyświetlać, edytować i usuwać swoje notatki.
 
-Swagger: /swagger
+- **Rejestracja:** `/register`
+- **Logowanie:** `/login` – po zalogowaniu zwracany jest token JWT.
+- **Notatki:** `/notes` – dostęp do notatek mają tylko zalogowani użytkownicy i każdy może zarządzać wyłącznie swoimi notatkami.
 
-Authorization: use JWT Bearer token from login for /notes.
+Projekt korzysta z SQLite i Entity Framework Core.
 
-Database migrations are applied on startup via `Database.Migrate()`.
+## Użyte pakiety
+
+- `Microsoft.EntityFrameworkCore` – obsługa bazy danych.
+- `Microsoft.EntityFrameworkCore.Sqlite` – połączenie z bazą SQLite.
+- `Microsoft.EntityFrameworkCore.Design` – tworzenie i obsługa migracji.
+- `Microsoft.AspNetCore.Authentication.JwtBearer` – logowanie i autoryzacja za pomocą tokenów JWT.
+- `Swashbuckle.AspNetCore` – Swagger do testowania API.
+
+## Jak uruchomić?
+
+1. Otworzyć projekt `NotesApi.csproj` w Visual Studio.
+2. Przywrócić pakiety.
+3. Uruchomić projekt.
+
+4. Po uruchomieniu aplikacji przez Visual Studio 2026
+
+Odpali się nam program w przeglądarce np. https://localhost:63063/
+Po https://localhost:63063/ należy dopisać swagger
+https://localhost:port/swagger
+
+
+
+Po zalogowaniu trzeba użyć otrzymanego tokenu JWT, żeby korzystać z funkcji związanych z notatkami.
+
+Baza danych aktualizuje się automatycznie przy uruchomieniu projektu dzięki migracjom EF Core.
